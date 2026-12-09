@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Work — Janset Genel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#fff;
+  color:#414141;
+  font-family:"DM Sans",sans-serif;
+}
+a { color:inherit;text-decoration:none; }
+a:hover { opacity:.55; }
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:22px 2%;
+}
+.name {
+  font-size:clamp(28px,4vw,48px);
+  line-height:1.02;
+  letter-spacing:-.045em;
+}
+nav {
+  display:flex;
+  gap:clamp(12px,2.2vw,34px);
+  flex-wrap:wrap;
+  font-size:clamp(13px,1.5vw,19px);
+}
+main {
+  max-width:1050px;
+  margin:65px auto 120px;
+  padding:0 5%;
+}
+h1 {
+  font-size:30px;
+  font-weight:500;
+  margin-bottom:40px;
+  letter-spacing:-.035em;
+}
+.group-title {
+  font-size:20px;
+  font-weight:500;
+  margin:0 0 15px;
+}
+.project-list {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.project-list li {
+  font-size:clamp(18px,2.3vw,26px);
+  line-height:1.52;
+  display:flex;
+  gap:20px;
+}
+.number {
+  min-width:58px;
+  font-variant-numeric:tabular-nums;
+}
+.nested {
+  padding-left:58px;
+  margin:0 0 28px;
+}
+.nested li { font-size:clamp(16px,2vw,23px); }
+.group { margin-bottom:30px; }
+footer {
+  padding:20px 2%;
+  font-size:14px;
+}
+@media(max-width:650px) {
+  header { flex-direction:column; gap:22px; }
+  main { margin-top:50px; }
+  nav { gap:14px; }
+  .nested { padding-left:30px; }
+  .number { min-width:42px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="name" href="index.html">Janset<br>Genel</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="selected-work.html">Selected Work</a>
+    <a href="mailto:jansetgenel@gmail.com?subject=CV%20Request">CV</a>
+    <a href="work.html#bookshelf">Bookshelf</a>
+    <a href="work.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Selected Work</h1>
+
+  <section class="group">
+    <h2 class="group-title">01. Case Studies</h2>
+    <ol class="project-list nested">
+      <li><span class="number">01.</span>
+        <a href="ai-model-lab/">AI Model Evaluation Lab</a></li>
+      <li><span class="number">02.</span>
+        <a href="work.html#literarymaps">Literarymaps</a></li>
+    </ol>
+  </section>
+
+  <ol class="project-list">
+    <li><span class="number">02.</span>
+      <a href="work.html#lawpilots">lawpilots</a></li>
+    <li><span class="number">03.</span>
+      <a href="work.html#pamono">Pamono</a></li>
+    <li><span class="number">04.</span>
+      <a href="work.html#ryde">RYDE / KodakOne</a></li>
+    <li><span class="number">05.</span>
+      <a href="work.html#babylon">Babylon</a></li>
+    <li><span class="number">06.</span>
+      <a href="work.html#awham">Publications</a></li>
+  </ol>
+</main>
+
+<footer>© 2026 · Janset Genel</footer>
+
+</body>
+</html>
