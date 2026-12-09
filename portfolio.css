@@ -1,0 +1,403 @@
+
+/* JANSET GENEL — SHARED PORTFOLIO DESIGN */
+
+:root {
+  --paper: #ffffff;
+  --ink: #414141;
+  --muted: #777777;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+a:hover {
+  opacity: .58;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* SHARED NAVIGATION */
+
+.site-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 22px 2%;
+}
+
+.site-name {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.2vw, 34px);
+  padding-top: 5px;
+  font-size: clamp(14px, 1.5vw, 19px);
+}
+
+.site-nav a {
+  white-space: nowrap;
+}
+
+/* PAGE LAYOUT */
+
+.page-main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 4.5%;
+}
+
+.page-title {
+  margin: 65px 0 55px;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.page-intro {
+  max-width: 760px;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.65;
+  color: #606060;
+}
+
+/* SELECTED WORK */
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-list li {
+  display: flex;
+  gap: 20px;
+  font-size: clamp(19px, 2.3vw, 27px);
+  line-height: 1.55;
+}
+
+.project-list .number {
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-title {
+  margin: 0 0 18px;
+  font-size: clamp(21px, 2.5vw, 28px);
+  font-weight: 500;
+}
+
+.nested {
+  padding-left: 58px;
+  margin-bottom: 35px;
+}
+
+.nested li {
+  font-size: clamp(17px, 2vw, 24px);
+}
+
+.group {
+  margin-bottom: 35px;
+}
+
+/* CASE STUDIES */
+
+.project {
+  padding-top: 35px;
+  margin-bottom: 100px;
+}
+
+.project-heading {
+  min-height: auto !important;
+  padding: 55px 0 35px;
+}
+
+.project-title-wrap h1,
+.project-title-wrap h2 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -.065em;
+}
+
+.project-heading-subtitle {
+  margin-top: 20px;
+  font-size: clamp(19px, 2.5vw, 27px);
+  line-height: 1.4;
+}
+
+.project-role {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-content {
+  margin-top: 25px;
+}
+
+.project-body {
+  max-width: 900px;
+}
+
+.content-block {
+  margin-top: 35px;
+}
+
+.content-block h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+.content-block p,
+.content-block li {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.content-block p {
+  margin: 0 0 16px;
+}
+
+.content-block ul {
+  padding-left: 22px;
+}
+
+.project-image img,
+.story-visual img,
+.awham-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0 !important;
+}
+
+.project-image figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.editorial-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* STORY ATLAS */
+
+.story-atlas-preview {
+  width: 100%;
+  max-width: 1000px;
+  margin: 45px 0;
+}
+
+.story-atlas-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* AI MODEL LAB */
+
+body.ai-model-lab .masthead,
+body.ai-model-lab header.masthead {
+  min-height: auto;
+  padding: 22px 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  background: white;
+  border: 0 !important;
+  font-family: var(--sans);
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body.ai-model-lab .masthead a {
+  font: inherit;
+}
+
+body.ai-model-lab .hero,
+body.ai-model-lab .section {
+  border: 0 !important;
+}
+
+body.ai-model-lab .hero {
+  padding: 65px 0 55px;
+}
+
+body.ai-model-lab .eyebrow,
+body.ai-model-lab .meta,
+body.ai-model-lab .label,
+body.ai-model-lab .mono,
+body.ai-model-lab th,
+body.ai-model-lab button,
+body.ai-model-lab footer {
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body.ai-model-lab .eyebrow,
+body.ai-model-lab .meta {
+  color: var(--muted);
+}
+
+body.ai-model-lab .scenario {
+  background: #f7f7f7;
+  padding: 22px;
+}
+
+body.ai-model-lab .card {
+  border: 0;
+  background: #f7f7f7;
+}
+
+body.ai-model-lab .result {
+  border: 0;
+}
+
+body.ai-model-lab th,
+body.ai-model-lab td {
+  border: 0;
+  text-align: left;
+}
+
+body.ai-model-lab select {
+  border: 1px solid #dddddd;
+}
+
+body.ai-model-lab button {
+  background: var(--ink);
+  border: 0;
+  font-size: 13px;
+}
+
+body.ai-model-lab button:hover {
+  background: #666666;
+}
+
+body.ai-model-lab input[type="range"] {
+  accent-color: var(--ink);
+}
+
+body.ai-model-lab .status {
+  color: var(--ink);
+}
+
+/* BOOKSHELF */
+
+.bookshelf-section,
+.education-section,
+.capabilities,
+.background-section,
+.beyond-section {
+  border: 0 !important;
+}
+
+.book-link {
+  border: 0 !important;
+  background: #f7f7f7;
+  padding: 22px;
+}
+
+.book-link > span:first-child,
+.book-link > span:last-child {
+  color: var(--muted);
+}
+
+/* FOOTERS */
+
+footer,
+.page-footer {
+  border: 0 !important;
+  background: white;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  padding: 25px 2%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+    gap: 14px 20px;
+  }
+
+  .page-title {
+    margin-top: 50px;
+  }
+
+  .nested {
+    padding-left: 30px;
+  }
+
+  .project-list .number {
+    min-width: 42px;
+  }
+
+  .project-heading {
+    padding-top: 35px;
+  }
+
+  .project-content {
+    margin-top: 10px;
+  }
+
+  .project-body {
+    max-width: 100%;
+  }
+
+  body.ai-model-lab .masthead {
+    flex-direction: column;
+  }
+}
