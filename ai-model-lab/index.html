@@ -1,1 +1,375 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="An independent experiment in AI model evaluation and product decision-making.">
+<title>AI Model Evaluation Lab — Janset Genel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#fff;
+  --ink:#20211e;
+  --muted:#74746d;
+  --rule:#c8c5bb;
+  --accent:#6c7356;
+  --sans:"DM Sans",Arial,sans-serif;
+  --mono:"DM Mono",monospace;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+a {color:inherit;text-decoration:none}
+button,select,input {font:inherit}
+.mono {font:10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.masthead {
+  min-height:56px;padding:12px clamp(22px,5.5vw,92px);
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--rule);
+  font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+}
+.masthead span {color:var(--accent)}
+main {max-width:1250px;margin:auto;padding:0 clamp(22px,5.5vw,92px)}
+.hero {padding:85px 0 65px;border-bottom:1px solid var(--ink)}
+.eyebrow {color:var(--accent);font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+h1 {
+  font-size:clamp(46px,8vw,88px);line-height:.98;
+  letter-spacing:-.075em;font-weight:500;max-width:850px;margin:20px 0;
+}
+h2 {font-size:clamp(27px,4vw,42px);letter-spacing:-.055em;font-weight:500;line-height:1.15}
+h3 {font-size:17px;font-weight:500;letter-spacing:-.025em}
+.intro {max-width:680px;color:#5f605a;font-size:17px;line-height:1.75}
+.meta {color:var(--muted);font:10px var(--mono);text-transform:uppercase;margin-top:30px}
+.section {padding:55px 0;border-bottom:1px solid var(--rule)}
+.section-heading {display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:28px}
+.section-heading h2 {margin:8px 0}
+.note {font-size:12px;color:var(--muted);max-width:470px}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card {border:1px solid var(--rule);padding:21px}
+.card h3 {margin:7px 0}
+.card p {font-size:13px;color:var(--muted);margin:7px 0}
+.metric {font-size:36px;letter-spacing:-.06em;font-weight:500;margin:12px 0 0}
+.label {font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.toolbar {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+select {
+  padding:11px 35px 11px 12px;border:1px solid var(--rule);
+  background:white;color:var(--ink);border-radius:0;
+}
+button {
+  padding:11px 17px;border:1px solid var(--ink);
+  background:var(--ink);color:white;cursor:pointer;
+  font:11px var(--mono);text-transform:uppercase;
+}
+button:hover {background:var(--accent);border-color:var(--accent)}
+button.secondary {background:white;color:var(--ink)}
+button.secondary:hover {color:var(--accent)}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;text-align:left;min-width:620px}
+th {font:10px var(--mono);text-transform:uppercase;color:var(--muted);padding:13px 10px;border-bottom:1px solid var(--ink)}
+td {padding:16px 10px;border-bottom:1px solid var(--rule);font-size:13px}
+td:first-child {font-weight:500}
+.status {color:var(--accent);font:10px var(--mono);text-transform:uppercase}
+.scenario {
+  background:#f7f7f4;padding:22px;margin-bottom:18px;
+}
+.scenario p {font-size:14px;max-width:760px}
+.result {margin-top:20px;padding:20px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.result strong {font-size:19px;font-weight:500}
+.cost-controls {display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:25px 0}
+input[type=range] {width:100%;accent-color:var(--accent)}
+.cost-output {font-size:38px;letter-spacing:-.06em}
+.bar-row {display:grid;grid-template-columns:100px 1fr 65px;gap:12px;align-items:center;margin:15px 0;font-size:12px}
+.bar {height:7px;background:#ecece8}
+.bar span {height:100%;display:block;background:var(--accent)}
+footer {padding:30px 0;color:var(--muted);font:10px var(--mono);display:flex;justify-content:space-between;gap:15px}
+@media(max-width:700px) {
+  .grid {grid-template-columns:1fr}
+  .cost-controls {grid-template-columns:1fr}
+  .section-heading {display:block}
+  .hero {padding-top:55px}
+  footer {flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<header class="masthead">
+  <a href="../index.html">JANSET GENEL <span>·</span> PORTFOLIO</a>
+  <a href="../index.html#projects">← BACK TO SELECTED WORK</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">Independent research · AI product management</div>
+  <h1>AI Model<br>Evaluation Lab.</h1>
+  <p class="intro">
+    How do you choose the right AI model for a product?
+    Not by picking the most powerful one, but by understanding
+    where models perform well, where they fail and what their
+    performance costs.
+  </p>
+  <p class="meta">Model intuition / Evaluation / Product economics / 2026</p>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">01 / The experiment</div>
+      <h2>One problem. Three models.</h2>
+    </div>
+    <p class="note">An illustrative customer support copilot scenario.
+    The initial figures below are simulated and are not actual benchmark results.</p>
+  </div>
+
+  <div class="scenario">
+    <div class="label">Product problem</div>
+    <h3>Helping support agents answer refund questions accurately.</h3>
+    <p>
+      A customer asks whether they can return a product after 30 days.
+      The copilot must find the correct policy, understand exceptions
+      and draft an accurate response.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="label">Model A</div>
+      <h3>Fast & economical</h3>
+      <p>Designed to represent a smaller, lower-cost model.</p>
+      <div class="metric">90%</div>
+      <div class="label">Illustrative accuracy</div>
+    </article>
+    <article class="card">
+      <div class="label">Model B</div>
+      <h3>High capability</h3>
+      <p>Designed to represent a more capable model.</p>
+      <div class="metric">98%</div>
+      <div class="label">Illustrative accuracy</div>
+    </article>
+    <article class="card">
+      <div class="label">Model C</div>
+      <h3>Simple task specialist</h3>
+      <p>Designed to represent a model that struggles with complex context.</p>
+      <div class="metric">84%</div>
+      <div class="label">Illustrative accuracy</div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">02 / Evaluation</div>
+      <h2>Five dimensions to investigate.</h2>
+    </div>
+    <p class="note">Explore the dimensions used to understand model behaviour.</p>
+  </div>
+
+  <div class="toolbar">
+    <label class="label" for="dimension">Evaluation dimension</label>
+    <select id="dimension">
+      <option value="tokens">Token usage</option>
+      <option value="context">Context handling</option>
+      <option value="tools">Tool calling</option>
+      <option value="latency">Latency</option>
+      <option value="cost">Inference cost</option>
+    </select>
+  </div>
+
+  <div class="scenario" id="dimensionInfo" aria-live="polite">
+    <h3>Token usage</h3>
+    <p>How many tokens does the model process and generate?
+    Token usage influences inference cost and the amount of information
+    that can be handled.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Illustrative result</th><th>Product observation</th></tr>
+      </thead>
+      <tbody id="dimensionRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">03 / Product economics</div>
+      <h2>What does quality cost?</h2>
+    </div>
+    <p class="note">Adjust request volume and cost to understand the
+    financial impact of model selection.</p>
+  </div>
+
+  <div class="cost-controls">
+    <div>
+      <label class="label" for="volume">Monthly requests</label>
+      <div class="metric" id="volumeValue">100,000</div>
+      <input type="range" id="volume" min="1000" max="500000" step="1000" value="100000">
+    </div>
+    <div>
+      <label class="label" for="costA">Model A cost per request (€)</label>
+      <div class="metric" id="costValue">€0.01</div>
+      <input type="range" id="costA" min="0.001" max="0.20" step="0.001" value="0.01">
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Model A</div>
+      <div class="cost-output" id="totalA">€1,000</div>
+      <p>Monthly inference cost</p>
+    </div>
+    <div class="card">
+      <div class="label">Model B</div>
+      <div class="cost-output" id="totalB">€10,000</div>
+      <p>At €0.10 per request</p>
+    </div>
+    <div class="card">
+      <div class="label">Potential difference</div>
+      <div class="cost-output" id="saving">€9,000</div>
+      <p>Difference in monthly cost</p>
+    </div>
+  </div>
+  <p class="note">Illustrative unit costs, not live provider prices. Actual costs depend on input/output tokens, model pricing and number of calls.</p>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">04 / Product decision</div>
+      <h2>What would I ship?</h2>
+    </div>
+  </div>
+  <div class="scenario">
+    <div class="label">Initial product hypothesis</div>
+    <h3>Don't use the most powerful model for everything.</h3>
+    <p>
+      Route straightforward questions to a lower-cost model.
+      Use a more capable model when the task requires combining
+      information or interpreting complex policy exceptions.
+      Escalate high-risk or uncertain cases to a human.
+    </p>
+  </div>
+  <h3>What needs to be validated?</h3>
+  <ul>
+    <li>Whether routing reduces cost without reducing answer quality.</li>
+    <li>Whether complex policy questions are handled correctly.</li>
+    <li>Whether additional routing increases response latency.</li>
+    <li>Whether human review is triggered for the right cases.</li>
+  </ul>
+  <div class="result">
+    <div class="label">Next experiment</div>
+    <strong>Run the same 20 test cases across all three models.</strong>
+    <p class="note">Record the actual outputs, measure the failures and
+    compare results before making a final model selection.</p>
+  </div>
+</section>
+
+<footer>
+  <span>JANSET GENEL · AI MODEL EVALUATION LAB</span>
+  <a href="../index.html">BACK TO PORTFOLIO ↑</a>
+</footer>
+</main>
+
+<script>
+const data = {
+  tokens: {
+    title:"Token usage",
+    description:"How many tokens does the model process and generate? Token usage influences inference cost and the amount of information that can be handled.",
+    rows:[
+      ["Model A","Low","Efficient for straightforward questions."],
+      ["Model B","Medium","More detailed responses may use more tokens."],
+      ["Model C","Low","Short outputs, but quality needs validation."]
+    ]
+  },
+  context: {
+    title:"Context handling",
+    description:"Can the model use information from multiple documents correctly? A large context window does not guarantee correct reasoning.",
+    rows:[
+      ["Model A","Medium","May miss policy exceptions."],
+      ["Model B","High","Designed to represent stronger complex-context handling."],
+      ["Model C","Low","May struggle to combine multiple documents."]
+    ]
+  },
+  tools: {
+    title:"Tool calling",
+    description:"Can the model select the right external tool, provide valid arguments and use the returned information correctly?",
+    rows:[
+      ["Model A","Medium","Needs testing on tool selection."],
+      ["Model B","High","Designed to represent reliable tool use."],
+      ["Model C","Medium","May need simpler tool workflows."]
+    ]
+  },
+  latency: {
+    title:"Latency",
+    description:"How long does the complete system take to respond? Speed matters, but it should not come at the expense of answer quality.",
+    rows:[
+      ["Model A","Fast","Suitable for time-sensitive simple tasks."],
+      ["Model B","Slower","Potential quality trade-off."],
+      ["Model C","Fast","Fast responses need quality checks."]
+    ]
+  },
+  cost: {
+    title:"Inference cost",
+    description:"How much does each model call cost? Consider token volume, number of calls and retries, not just the headline price.",
+    rows:[
+      ["Model A","Low","Illustrative €0.01 per request."],
+      ["Model B","High","Illustrative €0.10 per request."],
+      ["Model C","Low","Requires actual pricing validation."]
+    ]
+  }
+};
+
+const dimension = document.getElementById("dimension");
+const info = document.getElementById("dimensionInfo");
+const rows = document.getElementById("dimensionRows");
+
+function renderDimension() {
+  const d = data[dimension.value];
+  info.innerHTML = "<h3>" + d.title + "</h3><p>" + d.description + "</p>";
+  rows.innerHTML = d.rows.map(r =>
+    "<tr><td>" + r[0] + "</td><td><span class='status'>" +
+    r[1] + "</span></td><td>" + r[2] + "</td></tr>"
+  ).join("");
+}
+dimension.addEventListener("change", renderDimension);
+renderDimension();
+
+const volume = document.getElementById("volume");
+const cost = document.getElementById("costA");
+
+function euro(n) {
+  return new Intl.NumberFormat("en-IE",{
+    style:"currency",currency:"EUR",maximumFractionDigits:0
+  }).format(n);
+}
+function updateCosts() {
+  const v = Number(volume.value);
+  const c = Number(cost.value);
+  const a = v * c;
+  const b = v * 0.10;
+  document.getElementById("volumeValue").textContent = v.toLocaleString("en-IE");
+  document.getElementById("costValue").textContent = "€" + c.toFixed(3);
+  document.getElementById("totalA").textContent = euro(a);
+  document.getElementById("totalB").textContent = euro(b);
+  document.getElementById("saving").textContent = euro(b-a);
+}
+volume.addEventListener("input",updateCosts);
+cost.addEventListener("input",updateCosts);
+updateCosts();
+</script>
+</body>
+</html>
+
